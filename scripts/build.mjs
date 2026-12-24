@@ -1,4 +1,4 @@
-import { build } from 'esbuild';
+import { build } from 'esbuild-wasm';
 import { writeFile, chmod } from 'node:fs/promises';
 import { makeFixture } from '../dist/fixture.js';
 await build({
