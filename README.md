@@ -12,7 +12,7 @@ For an ESM application:
 npm install github:LostInSpacexoxo/liquidity-slippage-widget
 ```
 
-Compare the visible cost of buying or selling BTC, ETH or SOL on six spot and linear perpetual markets. The library requests public L2 snapshots in parallel. The browser uses your widget server. No API keys, order placement, telemetry or postinstall scripts. A Git install compiles the package with npm’s `prepare` lifecycle.
+Compare the visible cost of buying or selling a base asset across six exchanges on spot or linear perpetual markets. The library requests public L2 snapshots in parallel. The browser uses your widget server. No API keys, order placement, telemetry or postinstall scripts. A Git install compiles the package with npm’s `prepare` lifecycle.
 
 ## Run locally
 
@@ -43,7 +43,7 @@ Or use the standalone page in an iframe:
 
 | Setting | Accepted values |
 | --- | --- |
-| `symbol` | `BTC`, `ETH`, `SOL`. A pair such as `BTC/USDT` restricts the comparison to configured books in that quote. |
+| `symbol` | Base ticker or USD-family pair, e.g. `BTC/USDT`. Live spot requests use the specified quote. BTC, ETH and SOL have selector presets and fixtures. |
 | `market` | `spot` or `perp` |
 | `usd` | Positive decimal notional. Strings preserve input precision. |
 | `venues` | Comma-separated venue IDs from the SDK table below. Defaults to all six. |

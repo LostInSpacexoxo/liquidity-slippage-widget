@@ -8,7 +8,7 @@ Provide a public-data spot and perpetual L2 execution estimate for six venues th
 
 - Request snapshots concurrently through the six pinned SDKs. Normalize levels to quote price and base quantity, including contract multipliers where required. Preserve numeric response literals through lossless parsing and decimal arithmetic.
 - Spend or receive the requested quote notional on each side. Rank complete fills by VWAP and compare best and worst prices on a common base quantity. Treat USD, USDT and USDC at par, excluding fees and funding.
-- Support BTC, ETH and SOL, with explicit USD-family quote selection where available. Report unavailable markets and venue failures independently.
+- Offer BTC, ETH and SOL in the selector and fixtures. Accept other live base tickers and explicit USD-family spot pairs, with venue-specific linear perp settlement. Report unavailable markets and venue failures independently.
 - Serve a fixture containing normalized books so static embeds can change selection and size locally. Share the decimal calculation with the browser.
 - Bound server cache lifetime, coalesce concurrent identical requests and build package artifacts during Git installs.
 
