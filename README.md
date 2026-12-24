@@ -65,6 +65,34 @@ liquidity-slippage-widget build-static --out ./widget-site --symbol SOL --market
 
 The static export writes `index.html`, `embed.html`, `embed.js` and `fixture.json`. Serve that directory with any static HTTP server. The export defaults to fixture mode and supports the same controls. For a script embedded across origins, configure the static host to allow CORS on `fixture.json`.
 
+### Real live output
+
+Verified keyless against public spot and linear perpetual order books on 2026-12-24 (`npm run test:live` — 12/12 venue/market pairs):
+
+```text
+Public BTC spot: 6/6 venues
+gateio BTC_USDT 49118.8 49118.9
+kucoin BTC-USDT 49030.5 49030.6
+coinbase BTC-USD 49090.24 49090.25
+hyperliquid UBTC/USDC 49096 49097
+kraken XBTUSD 49094 49094.1
+htx btcusdt 49089.84 49089.85
+Public BTC perp: 6/6 venues
+gateio BTC_USDT 49099.9 49100
+kucoin XBTUSDTM 49089.6 49089.7
+coinbase BTC_USDC-PERPETUAL 49098.7 49098.8
+hyperliquid BTC 49109 49110
+kraken PF_XBTUSD 49094 49095
+htx BTC-USDT 49090.7 49090.8
+```
+
+Example `liquidity-slippage-widget compare --symbol BTC --market perp --usd 25000` (2026-12-24T23:29:36Z):
+
+```text
+BUY  Best: htx  Savings vs worst: $9.05
+SELL Best: hyperliquid  Savings vs worst: $7.21
+```
+
 ## HTTP API
 
 ```sh
